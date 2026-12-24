@@ -1,0 +1,6 @@
+{
+  "name": "Ali_Dila_Syifa",
+  "description": "Game belajar penalaran penjumlahan, pengurangan, perkalian, pembagian, dan membaca untuk anak usia 4 sampai 12 tahun dengan animasi interaktif dan efek suara edukatif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

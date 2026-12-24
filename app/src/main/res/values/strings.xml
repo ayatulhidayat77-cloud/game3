@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">Ali_Dila_Syifa</string>
+    <string name="app_tagline">Belajar Penalaran Sambil Bermain • Usia 4–12 Tahun</string>
+    <string name="sign_in_title">Selamat Datang di Ali_Dila_Syifa!</string>
+    <string name="sign_in_subtitle">Masuk dengan akun Google agar bintang, lencana, dan rekor belajar Ali, Dila, dan Syifa tersimpan aman.</string>
+    <string name="sign_in_with_google">Masuk dengan Google</string>
+    <string name="sign_out_label">Keluar Akun</string>
+    <string name="report_title">Laporan Belajar</string>
+    <string name="reset_progress_button">Reset Progres Pemain</string>
+    <string name="reset_confirm_title">Reset Progres?</string>
+    <string name="reset_confirm_yes">Ya, Reset</string>
+    <string name="reset_confirm_cancel">Batal</string>
+    <string name="arcade_title">Balon Nalar</string>
+    <string name="arcade_subtitle">Pecahkan balon jawaban yang benar sebelum melayang pergi!</string>
+    <string name="btn_play_arcade">Main Balon Nalar</string>
+    <string name="btn_listen_question">Bacakan Soal</string>
+    <string name="btn_show_reasoning">Lihat Cara Nalar</string>
+    <string name="btn_hide_reasoning">Sembunyikan Cara Nalar</string>
+    <string name="btn_next_question">Soal Berikutnya</string>
+    <string name="btn_finish_round">Lihat Hasil Ronde</string>
+    <string name="btn_play_again">Main Ronde Baru</string>
+    <string name="btn_back_home">Kembali ke Beranda</string>
+    <string name="cd_hero_illustration">Ilustrasi Ali, Dila, dan Syifa sedang belajar bersama dengan gembira</string>
+    <string name="cd_mute_toggle">Hidupkan atau matikan efek suara dan narasi</string>
+    <string name="cd_report_button">Buka laporan perkembangan belajar</string>
+    <string name="cd_back_button">Kembali ke layar sebelumnya</string>
+    <string name="cd_speak_button">Bacakan soal dengan suara bahasa Indonesia</string>
+    <string name="islamic_title">Hafalan Agama Islam</string>
+    <string name="islamic_subtitle">25 Nabi &amp; Rasul • Rukun Islam • Rukun Iman</string>
+    <string name="parent_teacher_title">Menu Orang Tua / Guru</string>
+    <string name="parent_teacher_subtitle">Tambahkan materi &amp; soal latihan khusus untuk anak</string>
+    <string name="puzzle_title">Puzzle Seru</string>
+    <string name="puzzle_subtitle">Susun potongan gambar • Mudah, Sedang &amp; Sulit</string>
+    <string name="cd_sign_out">Keluar dari akun Google</string>
+</resources>

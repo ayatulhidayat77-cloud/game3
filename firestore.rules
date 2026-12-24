@@ -1,0 +1,279 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isNonNegInt(val, maxVal) {
+      return val is int && val >= 0 && val <= maxVal;
+    }
+
+    function isValidOptionalBahasa(data) {
+      return (!('bahasaCorrect' in data) && !('bahasaTotal' in data)) ||
+             (('bahasaCorrect' in data) && ('bahasaTotal' in data) &&
+              isNonNegInt(data.bahasaCorrect, 1000000) &&
+              isNonNegInt(data.bahasaTotal, 1000000) &&
+              data.bahasaCorrect <= data.bahasaTotal);
+    }
+
+    function isValidLearnerProfile(data, userId, profileId) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.userId == userId &&
+             data.profileKey is string &&
+             data.profileKey.size() >= 1 &&
+             data.profileKey.size() <= 16 &&
+             data.profileKey in ['ali', 'dila', 'syifa'] &&
+             data.profileKey == profileId &&
+             data.displayName is string &&
+             data.displayName.size() >= 1 &&
+             data.displayName.size() <= 30 &&
+             isNonNegInt(data.stars, 1000000) &&
+             isNonNegInt(data.bestStreak, 100000) &&
+             isNonNegInt(data.arcadeBest, 1000000) &&
+             isNonNegInt(data.tambahCorrect, 1000000) &&
+             isNonNegInt(data.tambahTotal, 1000000) &&
+             data.tambahCorrect <= data.tambahTotal &&
+             isNonNegInt(data.kurangCorrect, 1000000) &&
+             isNonNegInt(data.kurangTotal, 1000000) &&
+             data.kurangCorrect <= data.kurangTotal &&
+             isNonNegInt(data.kaliCorrect, 1000000) &&
+             isNonNegInt(data.kaliTotal, 1000000) &&
+             data.kaliCorrect <= data.kaliTotal &&
+             isNonNegInt(data.bagiCorrect, 1000000) &&
+             isNonNegInt(data.bagiTotal, 1000000) &&
+             data.bagiCorrect <= data.bagiTotal &&
+             isNonNegInt(data.bacaCorrect, 1000000) &&
+             isNonNegInt(data.bacaTotal, 1000000) &&
+             data.bacaCorrect <= data.bacaTotal &&
+             isValidOptionalBahasa(data) &&
+             data.lastAgeTier is string &&
+             data.lastAgeTier.size() >= 1 &&
+             data.lastAgeTier.size() <= 16 &&
+             data.lastAgeTier in ['tunas', 'cerdas', 'juara'] &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isProgressUpdateAction() {
+      return incoming().diff(existing()).affectedKeys().hasOnly([
+        'stars',
+        'bestStreak',
+        'arcadeBest',
+        'tambahCorrect',
+        'tambahTotal',
+        'kurangCorrect',
+        'kurangTotal',
+        'kaliCorrect',
+        'kaliTotal',
+        'bagiCorrect',
+        'bagiTotal',
+        'bacaCorrect',
+        'bacaTotal',
+        'bahasaCorrect',
+        'bahasaTotal',
+        'lastAgeTier',
+        'updatedAt'
+      ]);
+    }
+
+    function isPreferenceUpdateAction() {
+      return incoming().diff(existing()).affectedKeys().hasOnly([
+        'lastAgeTier',
+        'updatedAt'
+      ]);
+    }
+
+    function isValidCustomMaterial(data, userId) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.userId == userId &&
+             data.title is string &&
+             data.title.size() >= 1 &&
+             data.title.size() <= 80 &&
+             data.category is string &&
+             data.category.size() >= 1 &&
+             data.category.size() <= 20 &&
+             data.category in ['tambah', 'kurang', 'kali', 'bagi', 'baca', 'bahasa', 'islam'] &&
+             data.ageTier is string &&
+             data.ageTier.size() >= 1 &&
+             data.ageTier.size() <= 16 &&
+             data.ageTier in ['tunas', 'cerdas', 'juara'] &&
+             data.question is string &&
+             data.question.size() >= 3 &&
+             data.question.size() <= 240 &&
+             data.correctAnswer is string &&
+             data.correctAnswer.size() >= 1 &&
+             data.correctAnswer.size() <= 120 &&
+             data.wrongOption1 is string &&
+             data.wrongOption1.size() >= 1 &&
+             data.wrongOption1.size() <= 120 &&
+             data.wrongOption2 is string &&
+             data.wrongOption2.size() >= 1 &&
+             data.wrongOption2.size() <= 120 &&
+             data.wrongOption3 is string &&
+             data.wrongOption3.size() >= 1 &&
+             data.wrongOption3.size() <= 120 &&
+             data.explanation is string &&
+             data.explanation.size() >= 1 &&
+             data.explanation.size() <= 320 &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isMaterialEditAction() {
+      return incoming().diff(existing()).affectedKeys().hasOnly([
+        'title',
+        'category',
+        'ageTier',
+        'question',
+        'correctAnswer',
+        'wrongOption1',
+        'wrongOption2',
+        'wrongOption3',
+        'explanation',
+        'updatedAt'
+      ]);
+    }
+
+    match /users/{userId}/learner_profiles/{profileId} {
+      allow get: if isOwner(userId) && isValidId(profileId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(profileId) &&
+                       incoming().keys().hasAll([
+                         'userId',
+                         'profileKey',
+                         'displayName',
+                         'stars',
+                         'bestStreak',
+                         'arcadeBest',
+                         'tambahCorrect',
+                         'tambahTotal',
+                         'kurangCorrect',
+                         'kurangTotal',
+                         'kaliCorrect',
+                         'kaliTotal',
+                         'bagiCorrect',
+                         'bagiTotal',
+                         'bacaCorrect',
+                         'bacaTotal',
+                         'bahasaCorrect',
+                         'bahasaTotal',
+                         'lastAgeTier',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId',
+                         'profileKey',
+                         'displayName',
+                         'stars',
+                         'bestStreak',
+                         'arcadeBest',
+                         'tambahCorrect',
+                         'tambahTotal',
+                         'kurangCorrect',
+                         'kurangTotal',
+                         'kaliCorrect',
+                         'kaliTotal',
+                         'bagiCorrect',
+                         'bagiTotal',
+                         'bacaCorrect',
+                         'bacaTotal',
+                         'bahasaCorrect',
+                         'bahasaTotal',
+                         'lastAgeTier',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       isValidLearnerProfile(incoming(), userId, profileId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(profileId) &&
+                       isValidLearnerProfile(incoming(), userId, profileId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().profileKey == existing().profileKey &&
+                       incoming().displayName == existing().displayName &&
+                       incoming().createdAt == existing().createdAt &&
+                       (isProgressUpdateAction() || isPreferenceUpdateAction());
+
+      allow delete: if isOwner(userId) && isValidId(profileId);
+    }
+
+    match /users/{userId}/custom_materials/{materialId} {
+      allow get: if isOwner(userId) && isValidId(materialId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(materialId) &&
+                       incoming().keys().hasAll([
+                         'userId',
+                         'title',
+                         'category',
+                         'ageTier',
+                         'question',
+                         'correctAnswer',
+                         'wrongOption1',
+                         'wrongOption2',
+                         'wrongOption3',
+                         'explanation',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId',
+                         'title',
+                         'category',
+                         'ageTier',
+                         'question',
+                         'correctAnswer',
+                         'wrongOption1',
+                         'wrongOption2',
+                         'wrongOption3',
+                         'explanation',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       isValidCustomMaterial(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(materialId) &&
+                       isValidCustomMaterial(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isMaterialEditAction();
+
+      allow delete: if isOwner(userId) && isValidId(materialId);
+    }
+  }
+}

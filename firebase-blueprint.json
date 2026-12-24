@@ -1,0 +1,167 @@
+{
+  "entities": {
+    "LearnerProfile": {
+      "title": "LearnerProfile",
+      "description": "Child learner progress record (Ali, Dila, or Syifa) storing stars, streaks, subject accuracy including 4-language reasoning, arcade high score, and selected age tier.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "profileKey": {
+          "type": "string",
+          "enum": ["ali", "dila", "syifa"],
+          "description": "Child profile identifier matching document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name of the child learner (Ali, Dila, or Syifa)."
+        },
+        "stars": {
+          "type": "integer",
+          "description": "Total stars earned across all worlds, memorization, and puzzles."
+        },
+        "bestStreak": {
+          "type": "integer",
+          "description": "Highest consecutive correct answer streak."
+        },
+        "arcadeBest": {
+          "type": "integer",
+          "description": "Highest score achieved in the Balon Nalar mini-game."
+        },
+        "tambahCorrect": { "type": "integer" },
+        "tambahTotal": { "type": "integer" },
+        "kurangCorrect": { "type": "integer" },
+        "kurangTotal": { "type": "integer" },
+        "kaliCorrect": { "type": "integer" },
+        "kaliTotal": { "type": "integer" },
+        "bagiCorrect": { "type": "integer" },
+        "bagiTotal": { "type": "integer" },
+        "bacaCorrect": { "type": "integer" },
+        "bacaTotal": { "type": "integer" },
+        "bahasaCorrect": { "type": "integer" },
+        "bahasaTotal": { "type": "integer" },
+        "lastAgeTier": {
+          "type": "string",
+          "enum": ["tunas", "cerdas", "juara"],
+          "description": "Last selected age difficulty tier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "profileKey",
+        "displayName",
+        "stars",
+        "bestStreak",
+        "arcadeBest",
+        "tambahCorrect",
+        "tambahTotal",
+        "kurangCorrect",
+        "kurangTotal",
+        "kaliCorrect",
+        "kaliTotal",
+        "bagiCorrect",
+        "bagiTotal",
+        "bacaCorrect",
+        "bacaTotal",
+        "lastAgeTier",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomMaterial": {
+      "title": "CustomMaterial",
+      "description": "Parent or teacher authored learning material and practice question playable by Ali, Dila, and Syifa.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner parent/teacher Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short topic title of the material."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["tambah", "kurang", "kali", "bagi", "baca", "bahasa", "islam"],
+          "description": "Subject category for the custom material."
+        },
+        "ageTier": {
+          "type": "string",
+          "enum": ["tunas", "cerdas", "juara"],
+          "description": "Target age difficulty tier."
+        },
+        "question": {
+          "type": "string",
+          "description": "Question prompt or lesson cue."
+        },
+        "correctAnswer": {
+          "type": "string",
+          "description": "Correct answer text."
+        },
+        "wrongOption1": {
+          "type": "string",
+          "description": "First distractor choice."
+        },
+        "wrongOption2": {
+          "type": "string",
+          "description": "Second distractor choice."
+        },
+        "wrongOption3": {
+          "type": "string",
+          "description": "Third distractor choice."
+        },
+        "explanation": {
+          "type": "string",
+          "description": "Teacher or parent explanation shown after answering."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "category",
+        "ageTier",
+        "question",
+        "correctAnswer",
+        "wrongOption1",
+        "wrongOption2",
+        "wrongOption3",
+        "explanation",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/learner_profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/LearnerProfile" },
+      "description": "Per-user subcollection storing learning progress for Ali, Dila, and Syifa."
+    },
+    "/users/{userId}/custom_materials/{materialId}": {
+      "schema": { "$ref": "#/entities/CustomMaterial" },
+      "description": "Per-user subcollection storing custom learning materials added by parents or teachers."
+    }
+  }
+}
